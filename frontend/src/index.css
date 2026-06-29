@@ -1,8 +1,33 @@
 /* frontend/src/index.css */
 @import "tailwindcss";
 
+@theme {
+  /* Stark Monochrome Matrix */
+  --color-bg-main: #000000;
+  --color-surface-node: #050505;
+  --color-panel-border: #141414;
+  --color-panel-border-focus: #404040;
+  --color-text-muted: #525252;
+  
+  --animate-scanline: scanline 6s linear infinite;
+}
+
 @layer base {
   body {
-    @apply bg-black text-white font-mono antialiased;
+    @apply bg-black text-zinc-100 font-mono antialiased selection:bg-zinc-800 selection:text-white;
   }
+
+  /* Zero-out scrollbars to keep terminal blocks perfectly flush */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
 }
